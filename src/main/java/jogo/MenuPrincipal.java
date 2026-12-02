@@ -20,7 +20,7 @@ public class MenuPrincipal {
     private final Tabuleiro tabuleiro;
 
     public MenuPrincipal() {
-        this.scanner = new Scanner(System.in);
+        this.scanner = EntradaConsole.SCANNER;
         this.jogadores = new ArrayList<>();
         this.tabuleiro = new Tabuleiro();
     }
