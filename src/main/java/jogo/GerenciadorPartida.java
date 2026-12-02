@@ -2,6 +2,7 @@
 package jogo;
 
 import estruturas.FilaJogadores;
+import estruturas.FilaRebaixados;
 import modelo.Jogador;
 
 import java.util.ArrayList;
@@ -10,13 +11,18 @@ import java.util.List;
 public class GerenciadorPartida {
 
     private FilaJogadores filaJogadores;
+    private FilaRebaixados filaRebaixados;
     private Turno turno;
     private List<Jogador> todosJogadores;
 
     public GerenciadorPartida(Tabuleiro tabuleiro) {
+        this(tabuleiro, new ConfiguracaoJogo());
+    }
 
+    public GerenciadorPartida(Tabuleiro tabuleiro, ConfiguracaoJogo configuracao) {
         this.filaJogadores = new FilaJogadores();
-        this.turno = new Turno(tabuleiro);
+        this.filaRebaixados = new FilaRebaixados();
+        this.turno = new Turno(tabuleiro, configuracao);
         this.todosJogadores = new ArrayList<>();
     }
 
@@ -32,6 +38,7 @@ public class GerenciadorPartida {
 
         todosJogadores.add(jogador);
         filaJogadores.adicionar(jogador);
+        turno.definirJogadoresParticipantes(todosJogadores);
     }
 
     private Jogador retirarProximoJogador() {
@@ -57,6 +64,7 @@ public class GerenciadorPartida {
         }
 
         turno.executar(jogador);
+        atualizarFilaRebaixados(jogador);
 
         if (!jogador.isEliminado()) {
             filaJogadores.adicionar(jogador);
@@ -72,6 +80,7 @@ public class GerenciadorPartida {
         }
 
         turno.executar(jogador, resultadoDados);
+        atualizarFilaRebaixados(jogador);
 
         if (!jogador.isEliminado()) {
             filaJogadores.adicionar(jogador);
@@ -123,6 +132,7 @@ public class GerenciadorPartida {
             }
 
             turno.executarNaRodada(jogador, numeroRodada);
+            atualizarFilaRebaixados(jogador);
 
             if (!jogador.isEliminado()) {
                 filaJogadores.adicionar(jogador);
@@ -147,11 +157,21 @@ public class GerenciadorPartida {
             }
 
             turno.executar(jogador, resultadoDados, numeroRodada);
+            atualizarFilaRebaixados(jogador);
 
             if (!jogador.isEliminado()) {
                 filaJogadores.adicionar(jogador);
             }
         }
+    }
+
+    private void atualizarFilaRebaixados(Jogador jogador) {
+        if (jogador.isNaSerieB() && !jogador.isEliminado()) filaRebaixados.adicionar(jogador);
+        else filaRebaixados.remover(jogador);
+    }
+
+    public void exibirFilaRebaixados() {
+        filaRebaixados.exibirFila();
     }
 
     public int getQuantidadeJogadoresAtivos() {

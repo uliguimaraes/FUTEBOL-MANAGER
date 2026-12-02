@@ -6,12 +6,16 @@ import estruturas.No;
 
 public class Movimentacao {
 
-    private static final double PATROCINIO = 100_000.0;
-
+    private final double patrocinio;
     private Tabuleiro tabuleiro;
 
     public Movimentacao(Tabuleiro tabuleiro) {
+        this(tabuleiro, 100_000.0);
+    }
+
+    public Movimentacao(Tabuleiro tabuleiro, double patrocinio) {
         this.tabuleiro = tabuleiro;
+        this.patrocinio = patrocinio > 0 ? patrocinio : 100_000.0;
     }
 
     public void avancar(Jogador jogador, int quantidadeCasas) {
@@ -41,12 +45,12 @@ public class Movimentacao {
 
                 } else {
                     jogador.adicionarTemporada();
-                    jogador.adicionarSaldo(PATROCINIO);
+                    jogador.adicionarSaldo(patrocinio);
 
                     System.out.println(
                             jogador.getNome()
                                     + " completou uma temporada e recebeu R$ "
-                                    + PATROCINIO
+                                    + patrocinio
                     );
                 }
             }

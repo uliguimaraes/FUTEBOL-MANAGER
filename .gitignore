@@ -1,2 +1,7 @@
 # Project exclude paths
 /out/
+# Build Maven
+/target/
+# IntelliJ local files
+.idea/workspace.xml
+.idea/shelf/

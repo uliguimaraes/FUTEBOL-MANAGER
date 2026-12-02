@@ -5,15 +5,20 @@ import modelo.Jogador;
 
 public class ControlePartida {
 
-    private static final int LIMITE_RODADAS = 60;
+    private final ConfiguracaoJogo configuracao;
 
     private GerenciadorPartida gerenciador;
     private Tabuleiro tabuleiro;
     private int rodadaAtual;
 
     public ControlePartida(Tabuleiro tabuleiro) {
+        this(tabuleiro, new ConfiguracaoJogo());
+    }
+
+    public ControlePartida(Tabuleiro tabuleiro, ConfiguracaoJogo configuracao) {
         this.tabuleiro = tabuleiro;
-        this.gerenciador = new GerenciadorPartida(tabuleiro);
+        this.configuracao = configuracao;
+        this.gerenciador = new GerenciadorPartida(tabuleiro, configuracao);
         this.rodadaAtual = 0;
     }
 
@@ -28,7 +33,7 @@ public class ControlePartida {
             return;
         }
 
-        while (rodadaAtual < LIMITE_RODADAS
+        while (rodadaAtual < configuracao.getLimiteRodadas()
                 && gerenciador.getQuantidadeJogadoresAtivos() > 1) {
 
             rodadaAtual++;
@@ -50,7 +55,7 @@ public class ControlePartida {
             return;
         }
 
-        while (rodadaAtual < LIMITE_RODADAS
+        while (rodadaAtual < configuracao.getLimiteRodadas()
                 && gerenciador.getQuantidadeJogadoresAtivos() > 1) {
 
             rodadaAtual++;
@@ -94,5 +99,6 @@ public class ControlePartida {
 
         System.out.println("\n===== JOGADORES ATIVOS =====");
         gerenciador.exibirFila();
+        gerenciador.exibirFilaRebaixados();
     }
 }

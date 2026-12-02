@@ -7,9 +7,14 @@ public class FilaHistorico {
     private NoHistorico fim;
     private int quantidade;
 
-    private static final int LIMITE = 10;
+    private final int limite;
 
     public FilaHistorico() {
+        this(10);
+    }
+
+    public FilaHistorico(int limite) {
+        this.limite = limite > 0 ? limite : 10;
         this.inicio = null;
         this.fim = null;
         this.quantidade = 0;
@@ -29,7 +34,7 @@ public class FilaHistorico {
 
         quantidade++;
 
-        if (quantidade > LIMITE) {
+        if (quantidade > limite) {
             removerMaisAntigo();
         }
     }

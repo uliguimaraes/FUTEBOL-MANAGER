@@ -52,7 +52,7 @@ public class Tabuleiro {
     // Monta o tabuleiro distribuindo as casas especiais e os clubes
     private void montarTabuleiro() {
 
-        int quantidadeEspeciais = 4;
+        int quantidadeEspeciais = 6;
         int totalCasas = clubes.size() + quantidadeEspeciais;
 
         Casa[] casas = new Casa[totalCasas];
@@ -61,6 +61,8 @@ public class Tabuleiro {
                 new Casa(Casa.Tipo.INICIO, "Inicio"),
                 new Casa(Casa.Tipo.SORTE, "Sorte ou Azar"),
                 new Casa(Casa.Tipo.FOLHA_PAGAMENTO, "Folha de Pagamento"),
+                new Casa(Casa.Tipo.SERIE_B, "Serie B"),
+                new Casa(Casa.Tipo.LEILAO, "Leilao de Clubes"),
                 new Casa(Casa.Tipo.PREMIO_TITULO, "Premio do Titulo")
         };
 
@@ -97,6 +99,53 @@ public class Tabuleiro {
 
     public List<Clube> getClubes() {
         return clubes;
+    }
+
+    public boolean cadastrarClube(Clube clube) {
+        if (clube == null || clube.getNome() == null || clube.getNome().trim().isEmpty()
+                || clube.getValorOriginal() <= 0 || clube.getTaxaMandoBase() <= 0
+                || clubes.size() >= 40 || buscarClube(clube.getNome()) != null) {
+            return false;
+        }
+        clubes.add(clube);
+        reconstruirTabuleiro();
+        return true;
+    }
+
+    public boolean removerClube(String nome) {
+        Clube clube = buscarClube(nome);
+        if (clube == null || clubes.size() <= 10 || clube.getProprietario() != null) {
+            return false;
+        }
+        clubes.remove(clube);
+        reconstruirTabuleiro();
+        return true;
+    }
+
+    public boolean editarClube(String nomeAtual, String novoNome, double valor, double taxa) {
+        Clube clube = buscarClube(nomeAtual);
+        if (clube == null || novoNome == null || novoNome.trim().isEmpty()
+                || valor <= 0 || taxa <= 0) return false;
+        Clube duplicado = buscarClube(novoNome);
+        if (duplicado != null && duplicado != clube) return false;
+        clube.setNome(novoNome.trim());
+        clube.setValorOriginal(valor);
+        clube.setTaxaMandoBase(taxa);
+        reconstruirTabuleiro();
+        return true;
+    }
+
+    public Clube buscarClube(String nome) {
+        if (nome == null) return null;
+        for (Clube clube : clubes) {
+            if (clube.getNome().equalsIgnoreCase(nome.trim())) return clube;
+        }
+        return null;
+    }
+
+    private void reconstruirTabuleiro() {
+        lista = new ListaCircularDuplamenteLigada();
+        montarTabuleiro();
     }
 
     public void exibirTabuleiro() {

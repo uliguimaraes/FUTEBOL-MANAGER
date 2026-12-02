@@ -6,7 +6,8 @@ public class Carta {
         AVANCAR,
         RETROCEDER,
         GANHAR_DINHEIRO,
-        PERDER_DINHEIRO
+        PERDER_DINHEIRO,
+        REBAIXAR
     }
 
     private String descricao;

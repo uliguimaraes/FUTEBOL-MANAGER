@@ -23,6 +23,18 @@ public class Clube {
         return nome;
     }
 
+    public void setNome(String nome) {
+        if (nome != null && !nome.trim().isEmpty()) this.nome = nome.trim();
+    }
+
+    public void setValorOriginal(double valorOriginal) {
+        if (valorOriginal > 0) this.valorOriginal = valorOriginal;
+    }
+
+    public void setTaxaMandoBase(double taxaMandoBase) {
+        if (taxaMandoBase > 0) this.taxaMandoBase = taxaMandoBase;
+    }
+
     public double getValorOriginal() {
         return valorOriginal;
     }

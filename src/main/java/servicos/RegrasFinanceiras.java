@@ -40,6 +40,23 @@ public class RegrasFinanceiras {
         return true;
     }
 
+    public boolean comprarClubeEmLeilao(Jogador jogador, Clube clube, double lance) {
+
+        if (jogador == null || clube == null || jogador.isEliminado()
+                || !clube.estaDisponivel() || lance <= 0
+                || jogador.getSaldo() < lance) {
+            return false;
+        }
+
+        jogador.retirarSaldo(lance);
+        jogador.adicionarClube(clube);
+        clube.setProprietario(jogador);
+
+        System.out.println(jogador.getNome() + " venceu o leilao de "
+                + clube.getNome() + " por R$ " + lance);
+        return true;
+    }
+
     public boolean cobrarTaxaMando(Jogador visitante, Clube clube) {
 
         if (visitante == null || clube == null) {
@@ -76,15 +93,14 @@ public class RegrasFinanceiras {
                 realizarPagamento(visitante, proprietario, taxa);
 
         if (pagamentoRealizado) {
-
             visitante.registrarTaxaPaga(taxa);
             proprietario.registrarTaxaRecebida(taxa);
-
             clube.registrarTaxaCobrada(taxa);
-            clube.aumentarMultiplicador();
-
-            System.out.println("Proxima taxa: R$ " + clube.calcularTaxaMando());
         }
+
+        // Toda visita de adversario valoriza o mando, mesmo que haja falencia.
+        clube.aumentarMultiplicador();
+        System.out.println("Proxima taxa: R$ " + clube.calcularTaxaMando());
 
         return pagamentoRealizado;
     }
