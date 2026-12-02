@@ -132,6 +132,7 @@ public class ProcessadorCasas {
                 );
                 ultimoEfeito = "Nao conseguiu comprar " + clube.getNome()
                         + " por falta de saldo";
+                clube.aumentarMultiplicador();
                 return;
             }
 
@@ -148,6 +149,7 @@ public class ProcessadorCasas {
                 System.out.println("Opcao invalida. Compra cancelada.");
                 ultimoEfeito = "Compra de " + clube.getNome()
                         + " cancelada por opcao invalida";
+                clube.aumentarMultiplicador();
                 return;
             }
 
@@ -165,6 +167,7 @@ public class ProcessadorCasas {
 
                 System.out.println("Voce decidiu nao comprar o clube.");
                 ultimoEfeito = "Recusou a compra de " + clube.getNome();
+                clube.aumentarMultiplicador();
 
             } else {
 
