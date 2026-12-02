@@ -4,6 +4,8 @@ package jogo;
 import estruturas.PilhaCartas;
 import modelo.Carta;
 import java.util.Random;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Baralho {
 
@@ -34,7 +36,8 @@ public class Baralho {
                 new Carta("Volte 1 casa", Carta.Tipo.RETROCEDER, 1),
                 new Carta("Pague R$ 50.000", Carta.Tipo.PERDER_DINHEIRO, 50000),
                 new Carta("Pague R$ 100.000", Carta.Tipo.PERDER_DINHEIRO, 100000),
-                new Carta("Pague R$ 150.000", Carta.Tipo.PERDER_DINHEIRO, 150000)
+                new Carta("Pague R$ 150.000", Carta.Tipo.PERDER_DINHEIRO, 150000),
+                new Carta("Va para a Serie B", Carta.Tipo.REBAIXAR, 0)
         };
 
         embaralhar(cartas);
@@ -90,19 +93,11 @@ public class Baralho {
             return;
         }
 
-        Carta[] cartas = new Carta[12];
-        int quantidade = 0;
-
+        List<Carta> cartas = new ArrayList<>();
         while (!cartasDescarte.estaVazia()) {
-            cartas[quantidade] = cartasDescarte.desempilhar();
-            quantidade++;
+            cartas.add(cartasDescarte.desempilhar());
         }
-
-        Carta[] cartasDisponiveis = new Carta[quantidade];
-
-        for (int i = 0; i < quantidade; i++) {
-            cartasDisponiveis[i] = cartas[i];
-        }
+        Carta[] cartasDisponiveis = cartas.toArray(new Carta[0]);
 
         embaralhar(cartasDisponiveis);
 
