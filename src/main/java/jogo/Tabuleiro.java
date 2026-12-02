@@ -100,7 +100,9 @@ public class Tabuleiro {
     }
 
     public boolean cadastrarClube(Clube clube) {
-        if (clube == null || clubes.size() >= 40 || buscarClube(clube.getNome()) != null) {
+        if (clube == null || clube.getNome() == null || clube.getNome().trim().isEmpty()
+                || clube.getValorOriginal() <= 0 || clube.getTaxaMandoBase() <= 0
+                || clubes.size() >= 40 || buscarClube(clube.getNome()) != null) {
             return false;
         }
         clubes.add(clube);
