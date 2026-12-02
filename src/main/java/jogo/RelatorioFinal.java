@@ -51,8 +51,12 @@ public class RelatorioFinal {
             System.out.printf("Taxas de mando recebidas: R$ %.2f%n",
                     jogador.getTotalRecebidoTaxas());
 
-            System.out.println("Situacao: "
-                    + (jogador.isEliminado() ? "Eliminado" : "Ativo"));
+            System.out.println("Total de rebaixamentos: "
+                    + jogador.getTotalRebaixamentos());
+
+            String situacao = jogador.isEliminado() ? "Eliminado"
+                    : jogador.isNaSerieB() ? "Na Serie B" : "Ativo na Serie A";
+            System.out.println("Situacao: " + situacao);
         }
 
         exibirMaiorReceita(classificacao);
@@ -89,9 +93,14 @@ public class RelatorioFinal {
                 double patrimonioAtual = calcularPatrimonio(atual);
                 double patrimonioMelhor = calcularPatrimonio(melhor);
 
-                if (patrimonioAtual > patrimonioMelhor
+                int statusAtual = prioridadeStatus(atual);
+                int statusMelhor = prioridadeStatus(melhor);
+
+                if (statusAtual > statusMelhor
+                        || (statusAtual == statusMelhor
+                        && (patrimonioAtual > patrimonioMelhor
                         || (patrimonioAtual == patrimonioMelhor
-                        && atual.getSaldo() > melhor.getSaldo())) {
+                        && atual.getSaldo() > melhor.getSaldo())))) {
 
                     melhorPosicao = j;
                 }
@@ -101,6 +110,12 @@ public class RelatorioFinal {
             jogadores.set(i, jogadores.get(melhorPosicao));
             jogadores.set(melhorPosicao, temporario);
         }
+    }
+
+    private int prioridadeStatus(Jogador jogador) {
+        if (jogador.isEliminado()) return 0;
+        if (jogador.isNaSerieB()) return 1;
+        return 2;
     }
 
     private void exibirMaiorReceita(List<Jogador> jogadores) {
