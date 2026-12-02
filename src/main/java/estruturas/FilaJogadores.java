@@ -107,7 +107,7 @@ public class FilaJogadores {
 
             Jogador jogador = atual.getJogador();
 
-            if (jogador != null && !jogador.isEliminado()) {
+            if (jogador != null && !jogador.isEliminado() && !jogador.isNaSerieB()) {
                 total++;
             }
 
