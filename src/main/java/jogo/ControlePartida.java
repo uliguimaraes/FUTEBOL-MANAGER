@@ -99,5 +99,6 @@ public class ControlePartida {
 
         System.out.println("\n===== JOGADORES ATIVOS =====");
         gerenciador.exibirFila();
+        gerenciador.exibirFilaRebaixados();
     }
 }
