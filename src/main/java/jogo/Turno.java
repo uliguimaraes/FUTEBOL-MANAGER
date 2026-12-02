@@ -16,11 +16,14 @@ public class Turno {
     private int rodada;
 
     public Turno(Tabuleiro tabuleiro) {
+        this(tabuleiro, new ConfiguracaoJogo());
+    }
 
-        this.movimentacao = new Movimentacao(tabuleiro);
+    public Turno(Tabuleiro tabuleiro, ConfiguracaoJogo configuracao) {
+        this.movimentacao = new Movimentacao(tabuleiro, configuracao.getPatrocinioPorVolta());
         this.processador = new ProcessadorCasas(movimentacao);
         this.dados = new Dados();
-        this.historico = new FilaHistorico();
+        this.historico = new FilaHistorico(configuracao.getLimiteHistorico());
 
         this.rodada = 0;
     }
