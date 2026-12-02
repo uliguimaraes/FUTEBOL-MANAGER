@@ -30,10 +30,10 @@ As estruturas obrigatórias são implementadas nas classes do pacote `estruturas
 - Menu principal com cadastro, listagem, edição e remoção de 2 a 6 jogadores.
 - Cadastro, listagem, edição e remoção de clubes, respeitando os limites de 10 a 40 clubes.
 - Configurações da partida: saldo inicial, patrocínio por volta, limite de rodadas, capacidade do histórico e semente aleatória reproduzível.
-- Tabuleiro com 24 casas e 20 clubes inicialmente cadastrados.
+- Tabuleiro com 20 clubes inicialmente cadastrados e seis casas especiais (26 casas no total).
 - Lançamento de dois dados e movimentação casa a casa.
 - Patrocínio ao completar volta, considerando voltas pendentes.
-- Compra de clubes disponíveis e cobrança progressiva de taxa de mando.
+- Compra de clubes disponíveis e cobrança progressiva de taxa de mando.\n- Casa de leilão: sorteio de clube sem proprietário e uma oferta por participante, com lance mínimo de 50% do valor original.\n- Casa Série B e carta de rebaixamento; fila encadeada manual dos rebaixados.\n- Tentativa de retorno à Série A com dados iguais ou liberação após três tentativas.
 - Folha de pagamento, prêmio por títulos e cartas de sorte/azar.
 - Venda de clubes para cobrir dívidas e eliminação por falência.
 - Registro limitado à quantidade configurada de jogadas (padrão de dez).
@@ -62,7 +62,7 @@ As capturas de tela devem ser produzidas durante a execução real do programa p
 8. Compra e resolução de cartas.
 9. Venda forçada de clube e eliminação por falência.
 10. Histórico limitado à quantidade configurada.
-11. Relatório e classificação final.
+11. Leilão de clubes e validação do lance mínimo.\n12. Rebaixamento, fila da Série B e retorno à Série A.\n13. Relatório e classificação final.
 
 Para cada evidência, incluir: número da figura, descrição do cenário, resultado observado e breve relação com a regra do enunciado.
 
