@@ -35,6 +35,12 @@ public class Jogador {
         return nome;
     }
 
+    public void setNome(String nome) {
+        if (nome != null && !nome.trim().isEmpty()) {
+            this.nome = nome.trim();
+        }
+    }
+
     public double getSaldo() {
         return saldo;
     }
