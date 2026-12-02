@@ -8,6 +8,8 @@ import modelo.Jogador;
 import servicos.RegrasFinanceiras;
 
 import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ProcessadorCasas {
 
@@ -16,6 +18,7 @@ public class ProcessadorCasas {
     private Movimentacao movimentacao;
 
     private String ultimoEfeito;
+    private List<Jogador> jogadoresParticipantes = new ArrayList<>();
 
     private static final Scanner scanner = EntradaConsole.SCANNER;
 
@@ -31,6 +34,11 @@ public class ProcessadorCasas {
         this.movimentacao = movimentacao;
         this.baralho = baralho;
         this.ultimoEfeito = "";
+    }
+
+    public void definirJogadoresParticipantes(List<Jogador> jogadores) {
+        jogadoresParticipantes = jogadores == null
+                ? new ArrayList<>() : jogadores;
     }
 
     public String getUltimoEfeito() {
@@ -141,6 +149,7 @@ public class ProcessadorCasas {
 
                 System.out.println("Voce decidiu nao comprar o clube.");
                 ultimoEfeito = "Recusou a compra de " + clube.getNome();
+                realizarLeilao(clube, jogador);
 
             } else {
 
@@ -167,6 +176,45 @@ public class ProcessadorCasas {
 
             ultimoEfeito = "Visitou " + clube.getNome()
                     + " e teve a taxa de mando processada";
+        }
+    }
+
+    /**
+     * Leilao automatico: os demais jogadores ativos podem oferecer 70%
+     * do valor original. A ordem de cadastro desempata lances iguais.
+     */
+    private void realizarLeilao(Clube clube, Jogador jogadorDaVez) {
+        if (clube == null || !clube.estaDisponivel()) return;
+
+        double lance = clube.getValorOriginal() * 0.70;
+        Jogador vencedor = null;
+
+        System.out.println("\\n=== LEILAO DO CLUBE " + clube.getNome() + " ===");
+        System.out.printf("Lance automatico: R$ %.2f%n", lance);
+
+        for (Jogador candidato : jogadoresParticipantes) {
+            if (candidato == null || candidato == jogadorDaVez
+                    || candidato.isEliminado()) continue;
+
+            if (candidato.getSaldo() >= lance) {
+                vencedor = candidato;
+                break;
+            }
+        }
+
+        if (vencedor == null) {
+            System.out.println("Nenhum jogador ativo possui saldo para o lance.");
+            ultimoEfeito += " | Leilao sem lance vencedor";
+            return;
+        }
+
+        boolean vendido = regrasFinanceiras.comprarClubeEmLeilao(
+                vencedor, clube, lance);
+
+        if (vendido) {
+            ultimoEfeito += " | Leilao vencido por " + vencedor.getNome();
+        } else {
+            ultimoEfeito += " | Leilao sem venda";
         }
     }
 
