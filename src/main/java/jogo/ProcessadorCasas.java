@@ -17,7 +17,7 @@ public class ProcessadorCasas {
 
     private String ultimoEfeito;
 
-    private static final Scanner scanner = new Scanner(System.in);
+    private static final Scanner scanner = EntradaConsole.SCANNER;
 
     public ProcessadorCasas(Movimentacao movimentacao) {
         this.regrasFinanceiras = new RegrasFinanceiras();
