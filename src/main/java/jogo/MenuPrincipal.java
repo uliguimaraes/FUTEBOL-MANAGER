@@ -60,6 +60,9 @@ public class MenuPrincipal {
                 case 8:
                     iniciarPartida();
                     break;
+                case 9:
+                    carregarDadosDeTeste();
+                    break;
                 case 0:
                     System.out.println("Encerrando o Futebol Manager.");
                     break;
@@ -72,6 +75,7 @@ public class MenuPrincipal {
     private void exibirMenu() {
         System.out.println("\n======================================");
         System.out.println("           FUTEBOL MANAGER");
+        System.out.println("Ulisses Fernandes Guimaraes & Leonardo Borba");
         System.out.println("======================================");
         System.out.println("Jogadores cadastrados: " + jogadores.size()
                 + "/" + MAX_JOGADORES);
@@ -83,6 +87,7 @@ public class MenuPrincipal {
         System.out.println("6 - Gerenciar clubes");
         System.out.println("7 - Configurar partida");
         System.out.println("8 - Iniciar partida");
+        System.out.println("9 - Carregar dados pre-cadastrados de teste");
         System.out.println("0 - Sair");
         System.out.println("======================================");
     }
@@ -293,6 +298,25 @@ public class MenuPrincipal {
                 return;
         }
         System.out.println(alterado ? "Configuracao atualizada. O novo saldo vale para os proximos jogadores cadastrados." : "Valor invalido. Configuracao anterior mantida.");
+    }
+
+    private void carregarDadosDeTeste() {
+        if (buscarJogador("Ulisses Fernandes Guimaraes") == null && jogadores.size() < MAX_JOGADORES) {
+            jogadores.add(new Jogador("Ulisses Fernandes Guimaraes", configuracao.getSaldoInicial()));
+        }
+        if (buscarJogador("Leonardo Borba") == null && jogadores.size() < MAX_JOGADORES) {
+            jogadores.add(new Jogador("Leonardo Borba", configuracao.getSaldoInicial()));
+        }
+
+        if (tabuleiro.buscarClube("Clube Teste Azul") == null && tabuleiro.getClubes().size() < 40) {
+            tabuleiro.cadastrarClube(new Clube("Clube Teste Azul", 200000, 20000));
+        }
+        if (tabuleiro.buscarClube("Clube Teste Vermelho") == null && tabuleiro.getClubes().size() < 40) {
+            tabuleiro.cadastrarClube(new Clube("Clube Teste Vermelho", 250000, 25000));
+        }
+
+        System.out.println("Dados de teste carregados (quando havia espaco disponivel).");
+        listarJogadores();
     }
 
     private void iniciarPartida() {
