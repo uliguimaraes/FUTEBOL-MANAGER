@@ -52,7 +52,7 @@ public class Tabuleiro {
     // Monta o tabuleiro distribuindo as casas especiais e os clubes
     private void montarTabuleiro() {
 
-        int quantidadeEspeciais = 4;
+        int quantidadeEspeciais = 6;
         int totalCasas = clubes.size() + quantidadeEspeciais;
 
         Casa[] casas = new Casa[totalCasas];
@@ -61,6 +61,8 @@ public class Tabuleiro {
                 new Casa(Casa.Tipo.INICIO, "Inicio"),
                 new Casa(Casa.Tipo.SORTE, "Sorte ou Azar"),
                 new Casa(Casa.Tipo.FOLHA_PAGAMENTO, "Folha de Pagamento"),
+                new Casa(Casa.Tipo.SERIE_B, "Serie B"),
+                new Casa(Casa.Tipo.LEILAO, "Leilao de Clubes"),
                 new Casa(Casa.Tipo.PREMIO_TITULO, "Premio do Titulo")
         };
 
