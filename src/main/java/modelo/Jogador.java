@@ -1,0 +1,117 @@
+
+package modelo;
+
+import estruturas.No;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Jogador {
+
+    private static final double SALDO_INICIAL = 1_000_000.0;
+
+    private String nome;
+    private double saldo;
+    private List<Clube> clubes;
+    private No posicaoAtual;
+    private int temporadasCompletas;
+    private int voltasPendentes;
+    private boolean eliminado;
+    private double totalRecebidoTaxas;
+    private double totalPagoTaxas;
+
+    public Jogador(String nome) {
+        this.nome = nome;
+        this.saldo = SALDO_INICIAL;
+        this.clubes = new ArrayList<>();
+        this.posicaoAtual = null;
+        this.temporadasCompletas = 0;
+        this.voltasPendentes = 0;
+        this.eliminado = false;
+        this.totalRecebidoTaxas = 0.0;
+        this.totalPagoTaxas = 0.0;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+    public List<Clube> getClubes() {
+        return clubes;
+    }
+
+    public No getPosicaoAtual() {
+        return posicaoAtual;
+    }
+
+    public int getTemporadasCompletas() {
+        return temporadasCompletas;
+    }
+
+    public int getVoltasPendentes() {
+        return voltasPendentes;
+    }
+
+    public boolean isEliminado() {
+        return eliminado;
+    }
+
+    public double getTotalRecebidoTaxas() {
+        return totalRecebidoTaxas;
+    }
+
+    public double getTotalPagoTaxas() {
+        return totalPagoTaxas;
+    }
+
+    public void setPosicaoAtual(No posicaoAtual) {
+        this.posicaoAtual = posicaoAtual;
+    }
+
+    public void adicionarSaldo(double valor) {
+        saldo += valor;
+    }
+
+    public void retirarSaldo(double valor) {
+        saldo -= valor;
+    }
+
+    public void adicionarClube(Clube clube) {
+        if (clube != null && !clubes.contains(clube)) {
+            clubes.add(clube);
+        }
+    }
+
+    public void removerClube(Clube clube) {
+        clubes.remove(clube);
+    }
+
+    public void adicionarTemporada() {
+        temporadasCompletas++;
+    }
+
+    public void adicionarVoltaPendente() {
+        voltasPendentes++;
+    }
+
+    public void removerVoltaPendente() {
+        if (voltasPendentes > 0) {
+            voltasPendentes--;
+        }
+    }
+
+    public void registrarTaxaRecebida(double valor) {
+        totalRecebidoTaxas += valor;
+    }
+
+    public void registrarTaxaPaga(double valor) {
+        totalPagoTaxas += valor;
+    }
+
+    public void eliminar() {
+        eliminado = true;
+    }
+}
