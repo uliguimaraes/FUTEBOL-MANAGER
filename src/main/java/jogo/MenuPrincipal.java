@@ -1,0 +1,217 @@
+package jogo;
+
+import modelo.Jogador;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+/**
+ * Menu de configuracao e inicializacao da partida.
+ * Os jogadores sao cadastrados antes do inicio para preservar a ordem da fila.
+ */
+public class MenuPrincipal {
+
+    private static final int MIN_JOGADORES = 2;
+    private static final int MAX_JOGADORES = 6;
+
+    private final Scanner scanner;
+    private final List<Jogador> jogadores;
+    private final Tabuleiro tabuleiro;
+
+    public MenuPrincipal() {
+        this.scanner = new Scanner(System.in);
+        this.jogadores = new ArrayList<>();
+        this.tabuleiro = new Tabuleiro();
+    }
+
+    public void executar() {
+        int opcao;
+
+        do {
+            exibirMenu();
+            opcao = lerInteiro("Escolha uma opcao: ");
+
+            switch (opcao) {
+                case 1:
+                    cadastrarJogador();
+                    break;
+                case 2:
+                    listarJogadores();
+                    break;
+                case 3:
+                    editarJogador();
+                    break;
+                case 4:
+                    removerJogador();
+                    break;
+                case 5:
+                    tabuleiro.exibirTabuleiro();
+                    break;
+                case 6:
+                    iniciarPartida();
+                    break;
+                case 0:
+                    System.out.println("Encerrando o Futebol Manager.");
+                    break;
+                default:
+                    System.out.println("Opcao invalida. Tente novamente.");
+            }
+        } while (opcao != 0);
+    }
+
+    private void exibirMenu() {
+        System.out.println("\n======================================");
+        System.out.println("           FUTEBOL MANAGER");
+        System.out.println("======================================");
+        System.out.println("Jogadores cadastrados: " + jogadores.size()
+                + "/" + MAX_JOGADORES);
+        System.out.println("1 - Cadastrar jogador");
+        System.out.println("2 - Listar jogadores");
+        System.out.println("3 - Alterar nome de jogador");
+        System.out.println("4 - Remover jogador");
+        System.out.println("5 - Exibir tabuleiro e clubes");
+        System.out.println("6 - Iniciar partida");
+        System.out.println("0 - Sair");
+        System.out.println("======================================");
+    }
+
+    private void cadastrarJogador() {
+        if (jogadores.size() >= MAX_JOGADORES) {
+            System.out.println("Limite de seis jogadores atingido.");
+            return;
+        }
+
+        System.out.print("Nome do jogador: ");
+        String nome = scanner.nextLine().trim();
+
+        if (nome.isEmpty()) {
+            System.out.println("O nome nao pode ficar vazio.");
+            return;
+        }
+
+        if (buscarJogador(nome) != null) {
+            System.out.println("Ja existe um jogador com esse nome.");
+            return;
+        }
+
+        jogadores.add(new Jogador(nome));
+        System.out.println("Jogador cadastrado com saldo inicial de R$ 1.000.000,00.");
+    }
+
+    private void listarJogadores() {
+        System.out.println("\n===== JOGADORES CADASTRADOS =====");
+        if (jogadores.isEmpty()) {
+            System.out.println("Nenhum jogador cadastrado.");
+            return;
+        }
+
+        for (int i = 0; i < jogadores.size(); i++) {
+            Jogador jogador = jogadores.get(i);
+            System.out.println((i + 1) + " - " + jogador.getNome()
+                    + " | Saldo: R$ " + String.format("%.2f", jogador.getSaldo()));
+        }
+    }
+
+    private void editarJogador() {
+        if (jogadores.isEmpty()) {
+            System.out.println("Cadastre um jogador primeiro.");
+            return;
+        }
+
+        listarJogadores();
+        System.out.print("Nome atual do jogador: ");
+        String atual = scanner.nextLine().trim();
+        Jogador jogador = buscarJogador(atual);
+
+        if (jogador == null) {
+            System.out.println("Jogador nao encontrado.");
+            return;
+        }
+
+        System.out.print("Novo nome: ");
+        String novoNome = scanner.nextLine().trim();
+
+        if (novoNome.isEmpty()) {
+            System.out.println("O nome nao pode ficar vazio.");
+            return;
+        }
+
+        Jogador existente = buscarJogador(novoNome);
+        if (existente != null && existente != jogador) {
+            System.out.println("Ja existe outro jogador com esse nome.");
+            return;
+        }
+
+        jogador.setNome(novoNome);
+        System.out.println("Cadastro atualizado.");
+    }
+
+    private void removerJogador() {
+        if (jogadores.isEmpty()) {
+            System.out.println("Nao ha jogadores cadastrados.");
+            return;
+        }
+
+        listarJogadores();
+        System.out.print("Nome do jogador que deseja remover: ");
+        String nome = scanner.nextLine().trim();
+        Jogador jogador = buscarJogador(nome);
+
+        if (jogador == null) {
+            System.out.println("Jogador nao encontrado.");
+            return;
+        }
+
+        jogadores.remove(jogador);
+        System.out.println("Jogador removido.");
+    }
+
+    private Jogador buscarJogador(String nome) {
+        for (Jogador jogador : jogadores) {
+            if (jogador.getNome().equalsIgnoreCase(nome)) {
+                return jogador;
+            }
+        }
+        return null;
+    }
+
+    private void iniciarPartida() {
+        if (jogadores.size() < MIN_JOGADORES) {
+            System.out.println("Cadastre pelo menos dois jogadores para iniciar.");
+            return;
+        }
+
+        System.out.println("\n===== CONFIRMACAO DA PARTIDA =====");
+        System.out.println("Jogadores: " + jogadores.size());
+        System.out.println("Saldo inicial: R$ 1.000.000,00");
+        System.out.println("Patrocinio por volta: R$ 100.000,00");
+        System.out.println("Limite: 60 rodadas");
+        System.out.print("Deseja iniciar? (S/N): ");
+
+        String confirmacao = scanner.nextLine().trim();
+        if (!confirmacao.equalsIgnoreCase("S")) {
+            System.out.println("Partida nao iniciada.");
+            return;
+        }
+
+        ControlePartida controle = new ControlePartida(tabuleiro);
+        for (Jogador jogador : jogadores) {
+            controle.adicionarJogador(jogador);
+        }
+
+        System.out.println("\n===== INICIANDO PARTIDA =====");
+        controle.iniciar();
+        System.out.println("\nPartida encerrada. Voltando ao menu.");
+    }
+
+    private int lerInteiro(String mensagem) {
+        System.out.print(mensagem);
+        String entrada = scanner.nextLine().trim();
+        try {
+            return Integer.parseInt(entrada);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+}
