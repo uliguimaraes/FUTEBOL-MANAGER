@@ -23,6 +23,7 @@ public class Turno {
         this.movimentacao = new Movimentacao(tabuleiro, configuracao.getPatrocinioPorVolta());
         this.processador = new ProcessadorCasas(movimentacao);
         this.processador.definirClubes(tabuleiro.getClubes());
+        this.processador.definirClubes(tabuleiro.getClubes());
         this.dados = configuracao.possuiSementeConfigurada()
                 ? new Dados(configuracao.getSementeAleatoria()) : new Dados();
         this.historico = new FilaHistorico(configuracao.getLimiteHistorico());
