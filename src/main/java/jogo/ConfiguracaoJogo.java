@@ -9,11 +9,16 @@ public class ConfiguracaoJogo {
     private double patrocinioPorVolta = 100_000.0;
     private int limiteRodadas = 60;
     private int limiteHistorico = 10;
+    private Long sementeAleatoria = null;
 
     public double getSaldoInicial() { return saldoInicial; }
     public double getPatrocinioPorVolta() { return patrocinioPorVolta; }
     public int getLimiteRodadas() { return limiteRodadas; }
     public int getLimiteHistorico() { return limiteHistorico; }
+    public boolean possuiSementeConfigurada() { return sementeAleatoria != null; }
+    public long getSementeAleatoria() { return sementeAleatoria == null ? 0L : sementeAleatoria; }
+    public void setSementeAleatoria(long semente) { sementeAleatoria = semente; }
+    public void limparSementeAleatoria() { sementeAleatoria = null; }
 
     public boolean setSaldoInicial(double valor) {
         if (valor <= 0) return false;
