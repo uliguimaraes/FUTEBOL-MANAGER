@@ -1,6 +1,7 @@
 package jogo;
 
 import modelo.Jogador;
+import modelo.Clube;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +50,9 @@ public class MenuPrincipal {
                     tabuleiro.exibirTabuleiro();
                     break;
                 case 6:
+                    gerenciarClubes();
+                    break;
+                case 7:
                     iniciarPartida();
                     break;
                 case 0:
@@ -71,7 +75,8 @@ public class MenuPrincipal {
         System.out.println("3 - Alterar nome de jogador");
         System.out.println("4 - Remover jogador");
         System.out.println("5 - Exibir tabuleiro e clubes");
-        System.out.println("6 - Iniciar partida");
+        System.out.println("6 - Gerenciar clubes");
+        System.out.println("7 - Iniciar partida");
         System.out.println("0 - Sair");
         System.out.println("======================================");
     }
@@ -174,6 +179,68 @@ public class MenuPrincipal {
             }
         }
         return null;
+    }
+
+    private void gerenciarClubes() {
+        int opcao;
+        do {
+            System.out.println("\\n===== CADASTRO DE CLUBES =====");
+            System.out.println("Clubes cadastrados: " + tabuleiro.getClubes().size() + "/40");
+            System.out.println("1 - Listar clubes");
+            System.out.println("2 - Cadastrar clube");
+            System.out.println("3 - Alterar clube");
+            System.out.println("4 - Remover clube");
+            System.out.println("0 - Voltar");
+            opcao = lerInteiro("Opcao: ");
+            switch (opcao) {
+                case 1:
+                    for (Clube c : tabuleiro.getClubes()) {
+                        System.out.println(c.getNome() + " | Valor: R$ " + c.getValorOriginal()
+                                + " | Taxa: R$ " + c.getTaxaMandoBase());
+                    }
+                    break;
+                case 2:
+                    System.out.print("Nome: ");
+                    String nome = scanner.nextLine().trim();
+                    double valor = lerDouble("Valor de aquisicao: ");
+                    double taxa = lerDouble("Taxa de mando: ");
+                    if (tabuleiro.cadastrarClube(new Clube(nome, valor, taxa)))
+                        System.out.println("Clube cadastrado.");
+                    else System.out.println("Cadastro recusado: confira nome unico e limite de 40 clubes.");
+                    break;
+                case 3:
+                    System.out.print("Nome atual: ");
+                    String atual = scanner.nextLine().trim();
+                    System.out.print("Novo nome: ");
+                    String novo = scanner.nextLine().trim();
+                    double novoValor = lerDouble("Novo valor: ");
+                    double novaTaxa = lerDouble("Nova taxa: ");
+                    if (tabuleiro.editarClube(atual, novo, novoValor, novaTaxa))
+                        System.out.println("Clube atualizado.");
+                    else System.out.println("Nao foi possivel atualizar o clube.");
+                    break;
+                case 4:
+                    System.out.print("Nome do clube: ");
+                    String remover = scanner.nextLine().trim();
+                    if (tabuleiro.removerClube(remover))
+                        System.out.println("Clube removido.");
+                    else System.out.println("Remocao recusada: minimo de 10 clubes ou clube inexistente/em posse.");
+                    break;
+                case 0: break;
+                default: System.out.println("Opcao invalida.");
+            }
+        } while (opcao != 0);
+    }
+
+    private double lerDouble(String mensagem) {
+        System.out.print(mensagem);
+        try {
+            double valor = Double.parseDouble(scanner.nextLine().trim().replace(",", "."));
+            if (valor <= 0) return -1;
+            return valor;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     private void iniciarPartida() {
