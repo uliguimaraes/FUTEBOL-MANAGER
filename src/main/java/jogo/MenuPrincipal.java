@@ -255,10 +255,13 @@ public class MenuPrincipal {
         System.out.println("Patrocinio por volta atual: R$ " + configuracao.getPatrocinioPorVolta());
         System.out.println("Limite de rodadas atual: " + configuracao.getLimiteRodadas());
         System.out.println("Quantidade de historico atual: " + configuracao.getLimiteHistorico());
+        System.out.println("Semente aleatoria: " + (configuracao.possuiSementeConfigurada() ? configuracao.getSementeAleatoria() : "aleatoria"));
         System.out.println("1 - Alterar saldo inicial");
         System.out.println("2 - Alterar patrocinio por volta");
         System.out.println("3 - Alterar limite de rodadas");
         System.out.println("4 - Alterar limite do historico");
+        System.out.println("5 - Definir semente para testes");
+        System.out.println("6 - Remover semente (modo aleatorio)");
         System.out.println("0 - Voltar");
         int opcao = lerInteiro("Opcao: ");
         boolean alterado;
@@ -274,6 +277,14 @@ public class MenuPrincipal {
                 break;
             case 4:
                 alterado = configuracao.setLimiteHistorico(lerInteiro("Novo limite de registros: "));
+                break;
+            case 5:
+                configuracao.setSementeAleatoria(lerLong("Semente numerica: "));
+                alterado = true;
+                break;
+            case 6:
+                configuracao.limparSementeAleatoria();
+                alterado = true;
                 break;
             case 0:
                 return;
@@ -311,6 +322,12 @@ public class MenuPrincipal {
         System.out.println("\n===== INICIANDO PARTIDA =====");
         controle.iniciar();
         System.out.println("\nPartida encerrada. Voltando ao menu.");
+    }
+
+    private long lerLong(String mensagem) {
+        System.out.print(mensagem);
+        try { return Long.parseLong(scanner.nextLine().trim()); }
+        catch (NumberFormatException e) { return System.nanoTime(); }
     }
 
     private int lerInteiro(String mensagem) {
