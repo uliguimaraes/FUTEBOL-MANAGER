@@ -55,7 +55,7 @@ public class ControlePartida {
             return;
         }
 
-        while (rodadaAtual < LIMITE_RODADAS
+        while (rodadaAtual < configuracao.getLimiteRodadas()
                 && gerenciador.getQuantidadeJogadoresAtivos() > 1) {
 
             rodadaAtual++;
