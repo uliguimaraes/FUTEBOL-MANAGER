@@ -11,7 +11,7 @@ Projeto acadêmico desenvolvido em Java para a disciplina de Algoritmos e Estrut
 
 O Futebol Manager é um jogo de tabuleiro em console no qual os participantes administram recursos financeiros, compram clubes, pagam e recebem taxas de mando de campo e disputam o maior patrimônio ao final da partida.
 
-O tabuleiro é composto por 24 casas, incluindo clubes e casas especiais. A partida possui limite de 60 rodadas.
+O tabuleiro possui uma casa para cada clube cadastrado e seis casas especiais: Início, Sorte/Revés, Folha Salarial, Série B, Leilão e Premiação de Títulos. O limite padrão é de 60 rodadas.
 
 ## Tecnologias utilizadas
 
@@ -72,7 +72,7 @@ Também foram realizados testes de compra de clubes, cobrança de taxas de mando
 
 Foram utilizadas ferramentas de inteligência artificial como apoio ao desenvolvimento, revisão de código, identificação e correção de erros e compreensão das estruturas de dados e regras do jogo.
 
-As implementações foram executadas e testadas no ambiente de desenvolvimento.
+Os integrantes devem revisar e validar a versão final no ambiente local antes da entrega.
 
 ## Contexto acadêmico
 
