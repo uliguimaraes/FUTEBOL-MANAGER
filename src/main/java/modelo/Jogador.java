@@ -20,8 +20,12 @@ public class Jogador {
     private double totalPagoTaxas;
 
     public Jogador(String nome) {
+        this(nome, SALDO_INICIAL);
+    }
+
+    public Jogador(String nome, double saldoInicial) {
         this.nome = nome;
-        this.saldo = SALDO_INICIAL;
+        this.saldo = saldoInicial > 0 ? saldoInicial : SALDO_INICIAL;
         this.clubes = new ArrayList<>();
         this.posicaoAtual = null;
         this.temporadasCompletas = 0;
