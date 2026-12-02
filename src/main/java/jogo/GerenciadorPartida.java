@@ -14,9 +14,12 @@ public class GerenciadorPartida {
     private List<Jogador> todosJogadores;
 
     public GerenciadorPartida(Tabuleiro tabuleiro) {
+        this(tabuleiro, new ConfiguracaoJogo());
+    }
 
+    public GerenciadorPartida(Tabuleiro tabuleiro, ConfiguracaoJogo configuracao) {
         this.filaJogadores = new FilaJogadores();
-        this.turno = new Turno(tabuleiro);
+        this.turno = new Turno(tabuleiro, configuracao);
         this.todosJogadores = new ArrayList<>();
     }
 
