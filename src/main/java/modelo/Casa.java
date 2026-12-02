@@ -8,6 +8,8 @@ public class Casa {
         SORTE,
         AZAR,
         FOLHA_PAGAMENTO,
+        SERIE_B,
+        LEILAO,
         PREMIO_TITULO,
         CLUBE
     }
