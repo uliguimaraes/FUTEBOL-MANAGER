@@ -30,6 +30,10 @@ public class Turno {
     }
 
 
+    public void definirJogadoresParticipantes(java.util.List<Jogador> jogadores) {
+        processador.definirJogadoresParticipantes(jogadores);
+    }
+
     public void executar(Jogador jogador, int resultadoDados) {
         executar(jogador, resultadoDados, rodada + 1);
     }
