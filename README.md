@@ -2,6 +2,11 @@
 
 Projeto acadêmico desenvolvido em Java para a disciplina de Algoritmos e Estruturas de Dados, do curso de Análise e Desenvolvimento de Sistemas da ULBRA – Campus Torres.
 
+## Integrantes
+
+- Ulisses Fernandes Guimarães
+- Leonardo Borba
+
 ## Sobre o projeto
 
 O Futebol Manager é um jogo de tabuleiro em console no qual os participantes administram recursos financeiros, compram clubes, pagam e recebem taxas de mando de campo e disputam o maior patrimônio ao final da partida.
@@ -71,4 +76,4 @@ As implementações foram executadas e testadas no ambiente de desenvolvimento.
 
 ## Contexto acadêmico
 
-Trabalho desenvolvido em duplas para a disciplina de Algoritmos e Estruturas de Dados — ADS, ULBRA Campus Torres.
+Trabalho desenvolvido em dupla para a disciplina de Algoritmos e Estruturas de Dados — ADS, ULBRA Campus Torres.
