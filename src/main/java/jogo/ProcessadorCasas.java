@@ -208,6 +208,12 @@ public class ProcessadorCasas {
             ultimoEfeito = "Leilao sem clubes disponiveis";
             return;
         }
+        if (jogadoresParticipantes.isEmpty()
+                || !jogadoresParticipantes.contains(jogadorDaVez)) {
+            System.out.println("Leilao indisponivel: participantes nao cadastrados.");
+            ultimoEfeito = "Leilao sem participantes";
+            return;
+        }
 
         Clube clube = disponiveis.get(new Random().nextInt(disponiveis.size()));
         double lanceMinimo = clube.getValorOriginal() * 0.50;
