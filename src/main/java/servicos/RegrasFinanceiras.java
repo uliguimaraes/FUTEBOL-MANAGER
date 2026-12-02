@@ -93,15 +93,14 @@ public class RegrasFinanceiras {
                 realizarPagamento(visitante, proprietario, taxa);
 
         if (pagamentoRealizado) {
-
             visitante.registrarTaxaPaga(taxa);
             proprietario.registrarTaxaRecebida(taxa);
-
             clube.registrarTaxaCobrada(taxa);
-            clube.aumentarMultiplicador();
-
-            System.out.println("Proxima taxa: R$ " + clube.calcularTaxaMando());
         }
+
+        // Toda visita de adversario valoriza o mando, mesmo que haja falencia.
+        clube.aumentarMultiplicador();
+        System.out.println("Proxima taxa: R$ " + clube.calcularTaxaMando());
 
         return pagamentoRealizado;
     }
