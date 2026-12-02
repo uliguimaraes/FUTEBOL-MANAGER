@@ -16,6 +16,9 @@ public class Jogador {
     private int temporadasCompletas;
     private int voltasPendentes;
     private boolean eliminado;
+    private boolean naSerieB;
+    private int tentativasSerieB;
+    private int totalRebaixamentos;
     private double totalRecebidoTaxas;
     private double totalPagoTaxas;
 
@@ -31,6 +34,9 @@ public class Jogador {
         this.temporadasCompletas = 0;
         this.voltasPendentes = 0;
         this.eliminado = false;
+        this.naSerieB = false;
+        this.tentativasSerieB = 0;
+        this.totalRebaixamentos = 0;
         this.totalRecebidoTaxas = 0.0;
         this.totalPagoTaxas = 0.0;
     }
@@ -67,6 +73,35 @@ public class Jogador {
 
     public boolean isEliminado() {
         return eliminado;
+    }
+
+    public boolean isNaSerieB() {
+        return naSerieB;
+    }
+
+    public int getTentativasSerieB() {
+        return tentativasSerieB;
+    }
+
+    public int getTotalRebaixamentos() {
+        return totalRebaixamentos;
+    }
+
+    public void rebaixar() {
+        if (!eliminado && !naSerieB) {
+            naSerieB = true;
+            tentativasSerieB = 0;
+            totalRebaixamentos++;
+        }
+    }
+
+    public void registrarTentativaSerieB() {
+        if (naSerieB) tentativasSerieB++;
+    }
+
+    public void retornarSerieA() {
+        naSerieB = false;
+        tentativasSerieB = 0;
     }
 
     public double getTotalRecebidoTaxas() {
