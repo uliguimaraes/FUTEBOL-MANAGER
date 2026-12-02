@@ -185,7 +185,8 @@ public class RelatorioFinal {
 
         for (Jogador jogador : jogadores) {
 
-            if (calcularPatrimonio(jogador) == maiorPatrimonio
+            if (prioridadeStatus(jogador) == prioridadeStatus(primeiro)
+                    && calcularPatrimonio(jogador) == maiorPatrimonio
                     && jogador.getSaldo() == maiorSaldo) {
 
                 vencedores.add(jogador);
