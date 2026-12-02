@@ -10,6 +10,7 @@ import servicos.RegrasFinanceiras;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class ProcessadorCasas {
 
@@ -19,6 +20,7 @@ public class ProcessadorCasas {
 
     private String ultimoEfeito;
     private List<Jogador> jogadoresParticipantes = new ArrayList<>();
+    private List<Clube> clubesDoTabuleiro = new ArrayList<>();
 
     private static final Scanner scanner = EntradaConsole.SCANNER;
 
@@ -34,6 +36,10 @@ public class ProcessadorCasas {
         this.movimentacao = movimentacao;
         this.baralho = baralho;
         this.ultimoEfeito = "";
+    }
+
+    public void definirClubes(List<Clube> clubes) {
+        clubesDoTabuleiro = clubes == null ? new ArrayList<>() : clubes;
     }
 
     public void definirJogadoresParticipantes(List<Jogador> jogadores) {
@@ -83,6 +89,16 @@ public class ProcessadorCasas {
             case FOLHA_PAGAMENTO:
                 regrasFinanceiras.cobrarFolhaPagamento(jogador);
                 ultimoEfeito = "Pagou a folha de pagamento";
+                break;
+
+            case SERIE_B:
+                jogador.rebaixar();
+                ultimoEfeito = "Foi rebaixado para a Serie B";
+                System.out.println(jogador.getNome() + " foi rebaixado para a Serie B.");
+                break;
+
+            case LEILAO:
+                realizarLeilao(jogador);
                 break;
 
             case PREMIO_TITULO:
@@ -149,7 +165,6 @@ public class ProcessadorCasas {
 
                 System.out.println("Voce decidiu nao comprar o clube.");
                 ultimoEfeito = "Recusou a compra de " + clube.getNome();
-                realizarLeilao(clube, jogador);
 
             } else {
 
@@ -180,41 +195,63 @@ public class ProcessadorCasas {
     }
 
     /**
-     * Leilao automatico: os demais jogadores ativos podem oferecer 70%
-     * do valor original. A ordem de cadastro desempata lances iguais.
+     * Leiloa um clube sem proprietario. Cada participante oferece uma vez
+     * ou passa; a ordem comeca no proximo jogador e termina com o atual.
      */
-    private void realizarLeilao(Clube clube, Jogador jogadorDaVez) {
-        if (clube == null || !clube.estaDisponivel()) return;
-
-        double lance = clube.getValorOriginal() * 0.70;
-        Jogador vencedor = null;
-
-        System.out.println("\\n=== LEILAO DO CLUBE " + clube.getNome() + " ===");
-        System.out.printf("Lance automatico: R$ %.2f%n", lance);
-
-        for (Jogador candidato : jogadoresParticipantes) {
-            if (candidato == null || candidato == jogadorDaVez
-                    || candidato.isEliminado()) continue;
-
-            if (candidato.getSaldo() >= lance) {
-                vencedor = candidato;
-                break;
-            }
+    private void realizarLeilao(Jogador jogadorDaVez) {
+        List<Clube> disponiveis = new ArrayList<>();
+        for (Clube clube : clubesDoTabuleiro) {
+            if (clube.estaDisponivel()) disponiveis.add(clube);
         }
-
-        if (vencedor == null) {
-            System.out.println("Nenhum jogador ativo possui saldo para o lance.");
-            ultimoEfeito += " | Leilao sem lance vencedor";
+        if (disponiveis.isEmpty()) {
+            System.out.println("Nao ha clubes disponiveis para leilao.");
+            ultimoEfeito = "Leilao sem clubes disponiveis";
             return;
         }
 
-        boolean vendido = regrasFinanceiras.comprarClubeEmLeilao(
-                vencedor, clube, lance);
+        Clube clube = disponiveis.get(new Random().nextInt(disponiveis.size()));
+        double lanceMinimo = clube.getValorOriginal() * 0.50;
+        double maiorLance = 0;
+        Jogador vencedor = null;
 
-        if (vendido) {
-            ultimoEfeito += " | Leilao vencido por " + vencedor.getNome();
+        System.out.println("\n=== LEILAO DE CLUBES ===");
+        System.out.println("Clube sorteado: " + clube.getNome());
+        System.out.printf("Lance minimo: R$ %.2f%n", lanceMinimo);
+
+        int indiceAtual = jogadoresParticipantes.indexOf(jogadorDaVez);
+        for (int passo = 1; passo <= jogadoresParticipantes.size(); passo++) {
+            int indice = (indiceAtual + passo) % jogadoresParticipantes.size();
+            Jogador participante = jogadoresParticipantes.get(indice);
+            if (participante == null || participante.isEliminado()) continue;
+
+            System.out.println("\nVez de ofertar: " + participante.getNome());
+            System.out.println("Maior lance atual: R$ " + maiorLance);
+            System.out.print("Informe seu lance ou 0 para passar: ");
+            double oferta;
+            try {
+                oferta = Double.parseDouble(scanner.nextLine().trim().replace(",", "."));
+            } catch (NumberFormatException e) {
+                oferta = 0;
+            }
+
+            if (oferta == 0) {
+                System.out.println("Jogador passou.");
+            } else if (oferta >= lanceMinimo && oferta > maiorLance
+                    && oferta <= participante.getSaldo()) {
+                maiorLance = oferta;
+                vencedor = participante;
+                System.out.println("Oferta registrada.");
+            } else {
+                System.out.println("Oferta invalida. Considerada como passe.");
+            }
+        }
+
+        if (vencedor != null && regrasFinanceiras.comprarClubeEmLeilao(vencedor, clube, maiorLance)) {
+            ultimoEfeito = "Leilao: " + vencedor.getNome() + " comprou " + clube.getNome()
+                    + " por R$ " + maiorLance;
         } else {
-            ultimoEfeito += " | Leilao sem venda";
+            ultimoEfeito = "Leilao encerrado sem ofertas validas";
+            System.out.println("Sem ofertas validas. O clube continua disponivel.");
         }
     }
 
