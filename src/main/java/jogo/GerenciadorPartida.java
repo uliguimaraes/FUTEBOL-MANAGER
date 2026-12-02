@@ -35,6 +35,7 @@ public class GerenciadorPartida {
 
         todosJogadores.add(jogador);
         filaJogadores.adicionar(jogador);
+        turno.definirJogadoresParticipantes(todosJogadores);
     }
 
     private Jogador retirarProximoJogador() {
