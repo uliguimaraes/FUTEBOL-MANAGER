@@ -99,6 +99,51 @@ public class Tabuleiro {
         return clubes;
     }
 
+    public boolean cadastrarClube(Clube clube) {
+        if (clube == null || clubes.size() >= 40 || buscarClube(clube.getNome()) != null) {
+            return false;
+        }
+        clubes.add(clube);
+        reconstruirTabuleiro();
+        return true;
+    }
+
+    public boolean removerClube(String nome) {
+        Clube clube = buscarClube(nome);
+        if (clube == null || clubes.size() <= 10 || clube.getProprietario() != null) {
+            return false;
+        }
+        clubes.remove(clube);
+        reconstruirTabuleiro();
+        return true;
+    }
+
+    public boolean editarClube(String nomeAtual, String novoNome, double valor, double taxa) {
+        Clube clube = buscarClube(nomeAtual);
+        if (clube == null || novoNome == null || novoNome.trim().isEmpty()
+                || valor <= 0 || taxa <= 0) return false;
+        Clube duplicado = buscarClube(novoNome);
+        if (duplicado != null && duplicado != clube) return false;
+        clube.setNome(novoNome.trim());
+        clube.setValorOriginal(valor);
+        clube.setTaxaMandoBase(taxa);
+        reconstruirTabuleiro();
+        return true;
+    }
+
+    public Clube buscarClube(String nome) {
+        if (nome == null) return null;
+        for (Clube clube : clubes) {
+            if (clube.getNome().equalsIgnoreCase(nome.trim())) return clube;
+        }
+        return null;
+    }
+
+    private void reconstruirTabuleiro() {
+        lista = new ListaCircularDuplamenteLigada();
+        montarTabuleiro();
+    }
+
     public void exibirTabuleiro() {
         System.out.println("===== FUTEBOL MANAGER =====");
 
