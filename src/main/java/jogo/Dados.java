@@ -10,6 +10,10 @@ public class Dados {
         this.random = new Random();
     }
 
+    public Dados(long semente) {
+        this.random = new Random(semente);
+    }
+
     public int lancar() {
 
         int dado1 = random.nextInt(6) + 1;
