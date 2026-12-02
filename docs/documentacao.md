@@ -27,16 +27,19 @@ Simular, em console, um jogo de administração de clubes de futebol. Os partici
 As estruturas obrigatórias são implementadas nas classes do pacote `estruturas`, sem utilizar as implementações prontas de fila, pilha ou lista ligada da biblioteca Java.
 
 ## Regras já presentes no código
-- Tabuleiro com 24 casas e 20 clubes.
+- Menu principal com cadastro, listagem, edição e remoção de 2 a 6 jogadores.
+- Cadastro, listagem, edição e remoção de clubes, respeitando os limites de 10 a 40 clubes.
+- Configurações da partida: saldo inicial, patrocínio por volta, limite de rodadas, capacidade do histórico e semente aleatória reproduzível.
+- Tabuleiro com 24 casas e 20 clubes inicialmente cadastrados.
 - Lançamento de dois dados e movimentação casa a casa.
 - Patrocínio ao completar volta, considerando voltas pendentes.
 - Compra de clubes disponíveis e cobrança progressiva de taxa de mando.
 - Folha de pagamento, prêmio por títulos e cartas de sorte/azar.
 - Venda de clubes para cobrir dívidas e eliminação por falência.
-- Registro limitado às últimas dez jogadas.
+- Registro limitado à quantidade configurada de jogadas (padrão de dez).
 - Classificação manual por patrimônio e relatório final.
 
-## Compilação
+## Situação de implementação\n\nO menu, os cadastros de jogadores e clubes e as configurações básicas estão integrados. A implementação das demais regras exigidas para a equipe de dois integrantes, especialmente leilão e Série B/rebaixamento, ainda deve ser concluída e validada antes da entrega.\n\n## Compilação
 O projeto utiliza Maven apenas para padronizar a compilação. Não há dependências externas de execução.
 
 Na raiz do repositório:
@@ -50,14 +53,16 @@ Também há uma verificação automática de compilação pelo GitHub Actions a 
 As capturas de tela devem ser produzidas durante a execução real do programa pelos integrantes e inseridas nesta documentação. Não foram incluídas imagens fictícias.
 
 1. Inicialização e exibição do tabuleiro.
-2. Cadastro e ordem dos jogadores (quando o menu de cadastro estiver integrado).
-3. Lançamento dos dados e movimentação.
-4. Compra de clube e cobrança de taxa de mando.
-5. Pagamento de folha salarial e prêmio por títulos.
-6. Compra e resolução de cartas.
-7. Venda forçada de clube e eliminação por falência.
-8. Histórico limitado às últimas dez jogadas.
-9. Relatório e classificação final.
+2. Cadastro, edição, remoção e ordem dos jogadores.
+3. Gerenciamento de clubes e validação dos limites.
+4. Alteração das configurações e repetição de uma sequência com a mesma semente.
+5. Lançamento dos dados e movimentação.
+6. Compra de clube e cobrança de taxa de mando.
+7. Pagamento de folha salarial e prêmio por títulos.
+8. Compra e resolução de cartas.
+9. Venda forçada de clube e eliminação por falência.
+10. Histórico limitado à quantidade configurada.
+11. Relatório e classificação final.
 
 Para cada evidência, incluir: número da figura, descrição do cenário, resultado observado e breve relação com a regra do enunciado.
 
