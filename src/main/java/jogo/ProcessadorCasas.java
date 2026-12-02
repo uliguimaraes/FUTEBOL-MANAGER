@@ -327,6 +327,12 @@ public class ProcessadorCasas {
 
                 ultimoEfeito = carta.getDescricao();
                 break;
+
+            case REBAIXAR:
+                jogador.rebaixar();
+                System.out.println(jogador.getNome() + " foi rebaixado para a Serie B pela carta.");
+                ultimoEfeito = carta.getDescricao();
+                break;
         }
 
         baralho.descartarCarta(carta);
