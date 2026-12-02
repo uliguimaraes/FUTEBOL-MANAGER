@@ -107,7 +107,7 @@ public class MenuPrincipal {
         }
 
         jogadores.add(new Jogador(nome, configuracao.getSaldoInicial()));
-        System.out.println("Jogador cadastrado com saldo inicial de R$ 1.000.000,00.");
+        System.out.println("Jogador cadastrado com saldo inicial de R$ " + configuracao.getSaldoInicial() + ".");
     }
 
     private void listarJogadores() {
@@ -281,7 +281,7 @@ public class MenuPrincipal {
                 System.out.println("Opcao invalida.");
                 return;
         }
-        System.out.println(alterado ? "Configuracao atualizada." : "Valor invalido. Configuracao anterior mantida.");
+        System.out.println(alterado ? "Configuracao atualizada. O novo saldo vale para os proximos jogadores cadastrados." : "Valor invalido. Configuracao anterior mantida.");
     }
 
     private void iniciarPartida() {
