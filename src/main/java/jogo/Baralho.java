@@ -101,7 +101,7 @@ public class Baralho {
 
         embaralhar(cartasDisponiveis);
 
-        for (int i = 0; i < quantidade; i++) {
+        for (int i = 0; i < cartasDisponiveis.length; i++) {
             cartasSorteio.empilhar(cartasDisponiveis[i]);
         }
 
