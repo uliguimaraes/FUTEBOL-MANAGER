@@ -166,7 +166,7 @@ public class GerenciadorPartida {
     }
 
     private void atualizarFilaRebaixados(Jogador jogador) {
-        if (jogador.isNaSerieB()) filaRebaixados.adicionar(jogador);
+        if (jogador.isNaSerieB() && !jogador.isEliminado()) filaRebaixados.adicionar(jogador);
         else filaRebaixados.remover(jogador);
     }
 
