@@ -19,11 +19,13 @@ public class MenuPrincipal {
     private final Scanner scanner;
     private final List<Jogador> jogadores;
     private final Tabuleiro tabuleiro;
+    private final ConfiguracaoJogo configuracao;
 
     public MenuPrincipal() {
         this.scanner = EntradaConsole.SCANNER;
         this.jogadores = new ArrayList<>();
         this.tabuleiro = new Tabuleiro();
+        this.configuracao = new ConfiguracaoJogo();
     }
 
     public void executar() {
@@ -53,6 +55,9 @@ public class MenuPrincipal {
                     gerenciarClubes();
                     break;
                 case 7:
+                    configurarPartida();
+                    break;
+                case 8:
                     iniciarPartida();
                     break;
                 case 0:
@@ -76,7 +81,8 @@ public class MenuPrincipal {
         System.out.println("4 - Remover jogador");
         System.out.println("5 - Exibir tabuleiro e clubes");
         System.out.println("6 - Gerenciar clubes");
-        System.out.println("7 - Iniciar partida");
+        System.out.println("7 - Configurar partida");
+        System.out.println("8 - Iniciar partida");
         System.out.println("0 - Sair");
         System.out.println("======================================");
     }
@@ -100,7 +106,7 @@ public class MenuPrincipal {
             return;
         }
 
-        jogadores.add(new Jogador(nome));
+        jogadores.add(new Jogador(nome, configuracao.getSaldoInicial()));
         System.out.println("Jogador cadastrado com saldo inicial de R$ 1.000.000,00.");
     }
 
@@ -184,7 +190,7 @@ public class MenuPrincipal {
     private void gerenciarClubes() {
         int opcao;
         do {
-            System.out.println("\\n===== CADASTRO DE CLUBES =====");
+            System.out.println("\n===== CADASTRO DE CLUBES =====");
             System.out.println("Clubes cadastrados: " + tabuleiro.getClubes().size() + "/40");
             System.out.println("1 - Listar clubes");
             System.out.println("2 - Cadastrar clube");
@@ -243,6 +249,41 @@ public class MenuPrincipal {
         }
     }
 
+    private void configurarPartida() {
+        System.out.println("\n===== CONFIGURACOES DA PARTIDA =====");
+        System.out.println("Saldo inicial atual: R$ " + configuracao.getSaldoInicial());
+        System.out.println("Patrocinio por volta atual: R$ " + configuracao.getPatrocinioPorVolta());
+        System.out.println("Limite de rodadas atual: " + configuracao.getLimiteRodadas());
+        System.out.println("Quantidade de historico atual: " + configuracao.getLimiteHistorico());
+        System.out.println("1 - Alterar saldo inicial");
+        System.out.println("2 - Alterar patrocinio por volta");
+        System.out.println("3 - Alterar limite de rodadas");
+        System.out.println("4 - Alterar limite do historico");
+        System.out.println("0 - Voltar");
+        int opcao = lerInteiro("Opcao: ");
+        boolean alterado;
+        switch (opcao) {
+            case 1:
+                alterado = configuracao.setSaldoInicial(lerDouble("Novo saldo inicial: "));
+                break;
+            case 2:
+                alterado = configuracao.setPatrocinioPorVolta(lerDouble("Novo patrocinio: "));
+                break;
+            case 3:
+                alterado = configuracao.setLimiteRodadas(lerInteiro("Novo limite de rodadas: "));
+                break;
+            case 4:
+                alterado = configuracao.setLimiteHistorico(lerInteiro("Novo limite de registros: "));
+                break;
+            case 0:
+                return;
+            default:
+                System.out.println("Opcao invalida.");
+                return;
+        }
+        System.out.println(alterado ? "Configuracao atualizada." : "Valor invalido. Configuracao anterior mantida.");
+    }
+
     private void iniciarPartida() {
         if (jogadores.size() < MIN_JOGADORES) {
             System.out.println("Cadastre pelo menos dois jogadores para iniciar.");
@@ -251,9 +292,9 @@ public class MenuPrincipal {
 
         System.out.println("\n===== CONFIRMACAO DA PARTIDA =====");
         System.out.println("Jogadores: " + jogadores.size());
-        System.out.println("Saldo inicial: R$ 1.000.000,00");
-        System.out.println("Patrocinio por volta: R$ 100.000,00");
-        System.out.println("Limite: 60 rodadas");
+        System.out.println("Saldo inicial: R$ " + configuracao.getSaldoInicial());
+        System.out.println("Patrocinio por volta: R$ " + configuracao.getPatrocinioPorVolta());
+        System.out.println("Limite: " + configuracao.getLimiteRodadas() + " rodadas");
         System.out.print("Deseja iniciar? (S/N): ");
 
         String confirmacao = scanner.nextLine().trim();
@@ -262,7 +303,7 @@ public class MenuPrincipal {
             return;
         }
 
-        ControlePartida controle = new ControlePartida(tabuleiro);
+        ControlePartida controle = new ControlePartida(tabuleiro, configuracao);
         for (Jogador jogador : jogadores) {
             controle.adicionarJogador(jogador);
         }
